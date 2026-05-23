@@ -1,1 +1,240 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03)), #f4f1ea;
+  color: #111111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.035) 1px, transparent 1px), #f4f1ea;
+  background-size: 24px 24px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+}
+
+.hero-card {
+  width: min(960px, 100%);
+  padding: 32px;
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  color: #111111;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #555555;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.description {
+  max-width: 60ch;
+  margin: 16px 0 0;
+  color: #4d4d4d;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0 24px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.04);
+  border: 1px solid rgba(17, 17, 17, 0.14);
+  font-weight: 700;
+  color: #111111;
+}
+
+.status-pill.winner {
+  background: rgba(17, 17, 17, 0.08);
+  border-color: rgba(17, 17, 17, 0.24);
+}
+
+.status-pill.draw {
+  background: rgba(17, 17, 17, 0.06);
+  border-color: rgba(17, 17, 17, 0.2);
+}
+
+.reset-button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid rgba(17, 17, 17, 0.2);
+  border-radius: 999px;
+  color: #111111;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffffff 0%, #ece8e0 100%);
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.reset-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.98);
+}
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 460px) minmax(240px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f2eee7 100%);
+  color: #111111;
+  font-size: clamp(2rem, 7vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  display: grid;
+  place-items: center;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.cell:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(17, 17, 17, 0.3);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+.cell.x {
+  color: #111111;
+}
+
+.cell.o {
+  color: #444444;
+}
+
+.winning-cell {
+  border-color: rgba(17, 17, 17, 0.4);
+  box-shadow:
+    inset 0 0 0 1px rgba(17, 17, 17, 0.1),
+    0 0 0 2px rgba(17, 17, 17, 0.05);
+}
+
+.rules-card {
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.rules-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+}
+
+.rules-card ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #4d4d4d;
+  line-height: 1.8;
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    padding: 18px;
+  }
+
+  .hero-card {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .status-row {
+    align-items: stretch;
+  }
+
+  .status-pill,
+  .reset-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
